@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="N2GuInQD-vE62IYQuDj6q99GvXdXFP5uombmvRCktaE" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SomaTogether | Learn Together</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>📚 SomaTogether</h1>
+    <p>Learn together. Grow together.</p>
+  </header>
+
+  <!-- AUTHENTICATION -->
+  <main id="authView">
+
+    <section class="auth-container">
+      <h2>Welcome to SomaTogether</h2>
+      <p>Create an account or log in to continue learning.</p>
+
+      <div class="auth-forms">
+
+        <!-- CREATE ACCOUNT -->
+        <section class="auth-card">
+          <h3>Create Account</h3>
+
+          <form id="registerForm">
+            <label for="regName">Full Name</label>
+            <input id="regName" type="text" required>
+
+            <label for="regEmail">Email Address</label>
+            <input id="regEmail" type="email" required>
+
+            <label for="regPassword">Password</label>
+            <input id="regPassword" type="password"
+              minlength="6" required>
+
+            <label for="regLevel">Education Level</label>
+            <select id="regLevel" required>
+              <option value="">Choose your level</option>
+              <option value="Primary">Primary</option>
+              <option value="Secondary">Secondary</option>
+              <option value="College">College</option>
+            </select>
+
+            <label for="regClass">Class / Year</label>
+            <input id="regClass" type="text"
+              placeholder="e.g. Form 2 or Year 1">
+
+            <button type="submit">Create Account</button>
+          </form>
+        </section>
+
+        <!-- LOGIN -->
+        <section class="auth-card">
+          <h3>Existing Learner?</h3>
+          <h2>Login</h2>
+
+          <form id="loginForm">
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" type="email"
+              autocomplete="username" required>
+
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password"
+              autocomplete="current-password" required>
+
+            <button type="submit">Login</button>
+          </form>
+
+          <button type="button" id="resetPasswordBtn">
+            Forgot Password?
+          </button>
+        </section>
+
+      </div>
+
+      <p id="authMessage" role="status"></p>
+      <button type="button" id="resendVerificationBtn" >
+  Resend Verification Email
+</button>
+    </section>
+
+
+
+  </main>
+
+  <!-- LOGGED-IN USER BAR -->
+  <div id="userBar" hidden>
+    <span>Logged in as: </span>
+    <strong id="userName"></strong>
+    <button type="button" id="logoutBtn">Logout</button>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <main id="appView" hidden>
+
+    <section class="welcome-section">
+      <h2 id="welcomeTitle">Welcome to SomaTogether!</h2>
+      <p id="profileSummary"></p>
+
+      <button type="button" id="editProfileBtn">
+        Edit Profile
+      </button>
+      
+<button type="button" id="deleteAccountBtn">
+  Request Account Deletion
+</button>
+<p id="deletionRequestStatus" role="status"></p>
+
+      <div id="profileEditor" hidden>
+        <h3>Edit Your Profile</h3>
+
+        <form id="profileForm">
+          <label for="profileName">Full Name</label>
+          <input id="profileName" type="text" required>
+
+          <label for="profileLevel">Education Level</label>
+          <select id="profileLevel" required>
+            <option value="Primary">Primary</option>
+            <option value="Secondary">Secondary</option>
+            <option value="College">College</option>
+          </select>
+
+          <label for="profileClass">Class / Year</label>
+          <input id="profileClass" type="text">
+
+          <button type="submit">Save Profile</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <nav class="main-navigation">
+      <button type="button" class="nav-btn active"
+        data-view="learnView">Learn</button>
+<button type="button" class="nav-btn"
+  data-view="messagesView">Messages</button>
+      <button type="button" class="nav-btn"
+        data-view="quizView">Quizzes</button>
+
+      <button type="button" class="nav-btn"
+        data-view="communityView">Community</button>
+
+      <button type="button" class="nav-btn"
+        data-view="groupsView">Study Groups</button>
+
+      <button type="button" class="nav-btn"
+        data-view="assistantView">Soma Assistant</button>
+        <button type="button" class="nav-btn"
+  data-view="feedbackView">Feedback</button>
+  <button type="button" class="nav-btn" data-view="adminView" id="adminNavBtn" hidden>
+  🛡️ Admin Dashboard
+</button>
+    </nav>
+
+    <!-- LEARNING SECTION -->
+    <section id="learnView" class="view">
+      <h2>Explore Subjects</h2>
+      <p>Choose your education level and subject.</p>
+
+      <label for="levelFilter">Education Level</label>
+      <select id="levelFilter">
+        <option value="Primary">Primary</option>
+        <option value="Secondary" selected>Secondary</option>
+        <option value="College">College</option>
+      </select>
+
+      <div id="subjectGrid" class="subject-grid"></div>
+
+      <div id="topicPanel" hidden>
+        <h2 id="topicTitle">Topics</h2>
+        <div id="topicList"></div>
+        <div id="topicNotes"></div>
+
+        <button type="button" id="closeTopics">
+          Close Topics
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZZES -->
+    <section id="quizView" class="view" hidden>
+      <h2>Practice Quizzes</h2>
+      <p>Test your knowledge and see your score.</p>
+
+      <label for="quizSubject">Choose a Subject</label>
+
+      <select id="quizSubject">
+        <option value="">Select subject</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="English">English</option>
+        <option value="Biology">Biology</option>
+        <option value="ICT">ICT</option>
+        <option value="Programming">Programming</option>
+        <option value="Computer Science">Computer Science</option>
+      </select>
+
+      <button type="button" id="startQuizBtn">
+        Start Quiz
+      </button>
+
+      <div id="quizArea"></div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="communityView" class="view" hidden>
+      <h2>Learner Community</h2>
+      <p>Share ideas and connect with other learners.</p>
+
+      <h3>Create a Post</h3>
+
+      <form id="postForm">
+        <label for="postText">What's on your mind?</label>
+        <textarea id="postText" rows="4"
+          placeholder="Share something with learners..."
+          required></textarea>
+
+        <button type="submit">Publish Post</button>
+      </form>
+
+      <h3>Community Feed</h3>
+      <div id="feed"></div>
+
+      <hr>
+
+      <h3>Connect with Learners</h3>
+
+      <form id="friendForm">
+        <label for="friendEmail">Learner's Email</label>
+        <input id="friendEmail" type="email"
+          placeholder="Enter their registered email"
+          required>
+
+        <button type="submit">Send Friend Request</button>
+      </form>
+
+      <h3>Incoming Friend Requests</h3>
+      <div id="incomingRequests"></div>
+
+      <h3>My Connections</h3>
+      <div id="friendsList"></div>
+    </section>
+
+    <!-- STUDY GROUPS -->
+    <section id="groupsView" class="view" hidden>
+      <h2>Study Groups</h2>
+      <p>Create or join a group to learn together.</p>
+
+      <h3>Create a Study Group</h3>
+
+      <form id="groupForm">
+        <label for="groupName">Group Name</label>
+        <input id="groupName" type="text"
+          placeholder="e.g. Mathematics Study Team"
+          required>
+
+        <label for="groupSubject">Study Subject</label>
+        <select id="groupSubject" required>
+          <option value="">Choose a subject</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="English">English</option>
+          <option value="Biology">Biology</option>
+          <option value="ICT">ICT</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Programming">Programming</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Physics">Physics</option>
+        </select>
+
+        <button type="submit">Create Group</button>
+      </form>
+
+      <h3>Available Study Groups</h3>
+      <div id="groupsList"></div>
+    </section>
+<!-- FEEDBACK SECTION -->
+<section id="feedbackView" class="view" hidden>
+  <h2>💡 Feedback & Suggestions</h2> 
+  <p>Help us improve SomaTogether.</p>
+
+  <form id="feedbackForm">
+    <label for="feedbackType">Feedback type</label>
+    <select id="feedbackType" required>
+      <option value="">Choose a type</option>
+      <option value="Suggestion">Suggestion</option>
+      <option value="Bug Report">Report a problem</option>
+      <option value="Complaint">Complaint</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="feedbackMessage">Your feedback</label>
+    <textarea
+      id="feedbackMessage"
+      rows="5"
+      maxlength="2000"
+      placeholder="Tell us what you think..."
+      required></textarea>
+
+    <button type="submit">Submit Feedback</button>
+    <p id="feedbackStatus" role="status"></p>
+  </form>
+</section>  
+<!-- ADMIN DASHBOARD -->
+<section id="adminView" class="view" hidden>
+  <h2>🛡️ Admin Dashboard</h2>
+  <p>Manage SomaTogether submissions and requests.</p>
+
+  <div class="admin-panel">
+    <h3>💡 Feedback & Reports</h3>
+    <div id="adminFeedbackList">
+      <p>Feedback submissions will appear here.</p>
+    </div>
+  </div>
+
+  <div class="admin-panel">
+    <h3>🗑️ Account Deletion Requests</h3>
+    <div id="adminDeletionList">
+      <p>Account deletion requests will appear here.</p>
+    </div>
+  </div>
+
+  <p id="adminStatus" role="status"></p>
+</section>
+      <!-- SOMA ASSISTANT -->
+      <section id="assistantView" class="view" hidden>
+    <h2>📚 Soma Assistant</h2>
+    <p>Your learning companion. Ask questions and get help with your studies.</p>
+  
+    <div id="assistantChat" class="assistant-chat">
+      <div class="assistant-message">
+        Hello! Welcome to Soma Assistant. What would you like to learn today?
+      </div>
+    </div>
+  
+    <form id="assistantForm">
+      <label for="assistantInput">Your question</label>
+      <textarea
+        id="assistantInput"
+        placeholder="Ask me about Mathematics, English, Science, ICT..."
+        rows="3"
+      required
+    ></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <p id="assistantStatus"></p>
+</section>
+<!-- REAL-TIME MESSAGES -->  <section id="messagesView" class="view" hidden>  
+  <h2>💬 Messages</h2>  
+  <p>Connect and chat with other students.</p>    <div class="messages-container">  <div class="messages-sidebar">  
+  <h3>Conversations</h3>  
+  <div id="messagesFriends">  
+    <p>Your conversations will appear here.</p>  
+  </div>  
+</div>  
+
+<div class="messages-chat">  
+  <div id="messagesHeader">  
+    Select a conversation  
+  </div>  
+
+  <div id="messagesThread" class="messages-thread">  
+    <p>Choose a student to start chatting.</p>  
+  </div>  
+
+  <form id="messageForm">  
+    <textarea  
+      id="messageInput"  
+      placeholder="Write your message..."  
+      rows="2"  
+      required  
+    ></textarea>  
+
+    <button type="submit">Send</button>  
+  </form>  
+
+  <p id="messageStatus" role="status"></p>  
+</div>
+
+  </div>  
+</section>  
+
+  </main>
+
+<!-- FIREBASE LIBRARIES -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<!-- YOUR APPLICATION JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
