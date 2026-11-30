@@ -4142,3 +4142,55 @@ if (showLoginBtn) {
     document.getElementById("loginPage").hidden = false;
   });
 }
+// ==========================================
+// SOMATOGETHER - REAL AI ASSISTANT
+// ==========================================
+
+const realAssistantForm = document.getElementById("assistantForm");
+
+if (realAssistantForm) {
+  realAssistantForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const input = document.getElementById("assistantInput");
+    const status = document.getElementById("assistantStatus");
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    addAssistantMessage(question, "user");
+    input.value = "";
+    status.textContent = "Soma AI is thinking...";
+
+    try {
+      const response = await fetch("/.netlify/functions/ask-soma", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          question: question,
+          level: currentProfile?.level || "General"
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "AI connection failed.");
+      }
+
+      addAssistantMessage(data.answer, "assistant");
+      status.textContent = "Soma AI replied.";
+
+    } catch (error) {
+      console.error("Soma AI error:", error);
+      addAssistantMessage(
+        "I couldn't connect to Soma AI. Please try again later.",
+        "assistant"
+      );
+      status.textContent = "Connection error.";
+    }
+  }, true);
+        }
