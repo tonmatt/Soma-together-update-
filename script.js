@@ -4184,13 +4184,13 @@ if (realAssistantForm) {
       addAssistantMessage(data.answer, "assistant");
       status.textContent = "Soma AI replied.";
 
-    } catch (error) {
+  } catch (error) {
       console.error("Soma AI error:", error);
-      addAssistantMessage(
-        "I couldn't connect to Soma AI. Please try again later.",
-        "assistant"
-      );
-      status.textContent = "Connection error.";
+
+      const fallbackAnswer = typeof getSomaAnswer === "function"
+        ? getSomaAnswer(question)
+        : "Soma AI is temporarily unavailable. Please explore the Learn section for study materials.";
+
+      addAssistantMessage(fallbackAnswer, "assistant");
+      status.textContent = "Showing study-library help.";
     }
-  }, true);
-        }
