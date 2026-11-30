@@ -1,24 +1,89 @@
-SOMATOGETHER V2 - SETUP NOTES
 
-Included files:
-- index.html: application structure
-- style.css: responsive design
-- script.js: Firebase authentication, profiles, subjects, sample quizzes, posts, friend requests and study groups
-- firestore.rules: starter Firestore security rules
+# SomaTogether 📚
 
-IMPORTANT BEFORE DEPLOYMENT
-1. This is a prototype starter, not a fully audited production system.
-2. Use the existing Firebase project. The Firebase web config in script.js is client configuration; Firestore Security Rules are essential.
-3. In Firebase Console > Authentication > Sign-in method, enable Email/Password.
-4. In Firebase Console > Firestore Database > Rules, review and publish firestore.rules.
-5. Create/confirm the Firestore database in the same Firebase project.
-6. Test registration, login, profile saving, posts, friend requests and groups with two separate test accounts.
-7. The sample quiz bank is demonstration content, not a complete curriculum.
-8. Soma AI is a placeholder. Actual AI requires a secure server/backend; never paste a private AI API key into script.js.
-9. Test on a local server or Firebase Hosting. Opening index.html directly as a file may cause browser restrictions.
+### Learn Together. Grow Together.
 
-CURRICULUM
-The starter subject/topic catalogue is organised into Primary, Secondary and College levels and can be expanded to match the exact curriculum and courses being targeted.
+SomaTogether is a student learning and collaboration platform designed to make education more accessible, interactive and engaging.
 
-SECURITY / PRIVACY
-The rules allow signed-in learners to read profiles because the friend lookup feature searches users by email. For a real public launch, replace this with a safer server-side learner discovery flow that does not expose all profile documents. Do not use real student personal data while testing.
+It brings learning resources, quizzes, communication and AI-powered academic assistance together in one platform.
+
+## 🌟 Features
+
+- **Student Accounts:** Register, log in and manage student profiles.
+- **Learning Resources:** Access learning materials for Primary, Secondary and College levels.
+- **Quizzes:** Test knowledge and practise different subjects.
+- **Soma AI Assistant:** Get educational explanations and step-by-step learning support.
+- **Student Community:** Share ideas and interact with other learners.
+- **Private Messaging:** Communicate with connected students.
+- **Study Groups:** Connect with other learners and study together.
+- **Feedback:** Submit suggestions to help improve the platform.
+- **Account Management:** Manage profiles and submit account deletion requests.
+
+## 🎓 Who Can Use SomaTogether?
+
+SomaTogether supports learners at three education levels:
+
+- Primary
+- Secondary
+- College
+
+The goal is to support learning across different subjects and educational stages.
+
+## 🛠️ Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Firebase Authentication
+- Cloud Firestore
+- Netlify
+- OpenAI API
+
+## 🤖 Soma AI
+
+Soma AI is designed to help students understand difficult topics through clear explanations, examples and guided learning.
+
+The AI connection uses a secure Netlify serverless function. API credentials are stored as environment variables and are not included in the public source code.
+
+AI responses require a valid API configuration and available API credits.
+
+## 🚀 Live Website
+
+https://somatogether.netlify.app/
+
+## 📂 Project Structure
+
+```text
+SomaTogether/
+├── index.html
+├── style.css
+├── script.js
+├── firestore.rules
+├── README.md
+├── README.txt
+└── netlify/
+    └── functions/
+        └── ask-soma.js
+```
+
+## 🔐 Security
+
+- Firebase Authentication manages student accounts.
+- Firestore security rules control access to stored data.
+- API secrets are stored in Netlify environment variables.
+- The OpenAI API key must never be committed to GitHub.
+
+## 🎯 Our Mission
+
+Our mission is to create a collaborative learning environment where students can access educational resources, test their knowledge, communicate and learn together.
+
+## 👨‍💻 Project Information
+
+**Project:** SomaTogether  
+**Category:** Education Technology  
+**Platform:** Web Application  
+**Developer:** SomaTogether Project Team
+
+---
+
+**SomaTogether — Learn Together. Grow Together.**
