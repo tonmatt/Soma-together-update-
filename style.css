@@ -518,3 +518,31 @@ button:active {
     grid-template-columns: 1fr;
   }
 }
+/* SOMATOGETHER LOADING SCREEN */
+#loadingScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #1e3a8a;
+}
+
+.loader {
+  width: 45px;
+  height: 45px;
+  border: 5px solid #dbeafe;
+  border-top: 5px solid #2563eb;
+  border-radius: 50%;
+  animation: somaSpin 0.8s linear infinite;
+}
+
+@keyframes somaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

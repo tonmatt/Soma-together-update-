@@ -9,85 +9,91 @@
 </head>
 
 <body>
-
+<div id="loadingScreen">
+  <div class="loader"></div>
+  <h2>SomaTogether</h2>
+  <p>Preparing your learning space...</p>
+</div>
   <header>
+    
     <h1>📚 SomaTogether</h1>
     <p>Learn together. Grow together.</p>
   </header>
 
-  <!-- AUTHENTICATION -->
-  <main id="authView">
+<!-- AUTHENTICATION -->
+<main id="authView">
 
-    <section class="auth-container">
-      <h2>Welcome to SomaTogether</h2>
-      <p>Create an account or log in to continue learning.</p>
+  <section class="auth-container">
 
-      <div class="auth-forms">
+    <div id="loginPage">
+      <h2>SomaTogether</h2>
+      <p>Welcome back! Log in to continue learning.</p>
 
-        <!-- CREATE ACCOUNT -->
-        <section class="auth-card">
-          <h3>Create Account</h3>
+      <form id="loginForm">
+        <label for="loginEmail">Email Address</label>
+        <input id="loginEmail" type="email"
+          autocomplete="username" required>
 
-          <form id="registerForm">
-            <label for="regName">Full Name</label>
-            <input id="regName" type="text" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password"
+          autocomplete="current-password" required>
 
-            <label for="regEmail">Email Address</label>
-            <input id="regEmail" type="email" required>
+        <button type="submit">Log In</button>
+      </form>
 
-            <label for="regPassword">Password</label>
-            <input id="regPassword" type="password"
-              minlength="6" required>
+      <button type="button" id="resetPasswordBtn">
+        Forgot Password?
+      </button>
 
-            <label for="regLevel">Education Level</label>
-            <select id="regLevel" required>
-              <option value="">Choose your level</option>
-              <option value="Primary">Primary</option>
-              <option value="Secondary">Secondary</option>
-              <option value="College">College</option>
-            </select>
+      <p>Don't have an account?
+        <a href="#" id="showSignupBtn">Sign Up</a>
+      </p>
+    </div>
 
-            <label for="regClass">Class / Year</label>
-            <input id="regClass" type="text"
-              placeholder="e.g. Form 2 or Year 1">
+    <div id="signupPage" hidden>
+      <h2>Create Your Account</h2>
+      <p>Join the SomaTogether learning community.</p>
 
-            <button type="submit">Create Account</button>
-          </form>
-        </section>
+      <form id="registerForm">
+        <label for="regName">Full Name</label>
+        <input id="regName" type="text" required>
 
-        <!-- LOGIN -->
-        <section class="auth-card">
-          <h3>Existing Learner?</h3>
-          <h2>Login</h2>
+        <label for="regEmail">Email Address</label>
+        <input id="regEmail" type="email" required>
 
-          <form id="loginForm">
-            <label for="loginEmail">Email Address</label>
-            <input id="loginEmail" type="email"
-              autocomplete="username" required>
+        <label for="regPassword">Password</label>
+        <input id="regPassword" type="password"
+          minlength="6" required>
 
-            <label for="loginPassword">Password</label>
-            <input id="loginPassword" type="password"
-              autocomplete="current-password" required>
+        <label for="regLevel">Education Level</label>
+        <select id="regLevel" required>
+          <option value="">Choose your level</option>
+          <option value="Primary">Primary</option>
+          <option value="Secondary">Secondary</option>
+          <option value="College">College</option>
+        </select>
 
-            <button type="submit">Login</button>
-          </form>
+        <label for="regClass">Class / Year</label>
+        <input id="regClass" type="text"
+          placeholder="e.g. Form 2 or Year 1">
 
-          <button type="button" id="resetPasswordBtn">
-            Forgot Password?
-          </button>
-        </section>
+        <button type="submit">Create Account</button>
+      </form>
 
-      </div>
+      <p>Already have an account?
+        <a href="#" id="showLoginBtn">Log In</a>
+      </p>
+    </div>
 
-      <p id="authMessage" role="status"></p>
-      <button type="button" id="resendVerificationBtn" >
-  Resend Verification Email
-</button>
-    </section>
+    <p id="authMessage" role="status"></p>
 
+    <button type="button" id="resendVerificationBtn">
+      Resend Verification Email
+    </button>
 
+  </section>
+</main>
 
-  </main>
 
   <!-- LOGGED-IN USER BAR -->
   <div id="userBar" hidden>
