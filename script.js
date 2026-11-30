@@ -4194,3 +4194,5 @@ if (realAssistantForm) {
       addAssistantMessage(fallbackAnswer, "assistant");
       status.textContent = "Showing study-library help.";
     }
+  });
+}
